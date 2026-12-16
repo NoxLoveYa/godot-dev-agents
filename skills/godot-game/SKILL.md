@@ -13,16 +13,20 @@ reference project); other versions may differ. Items marked **(unverified)** are
 ## Before anything
 
 1. **Read the project's `AGENTS.md`** (skeleton: `templates/AGENTS.md`) and its design docs. Engine version, renderer,
-   platforms, budgets, ownership tables and paths (`<godot-exe>`, `<project>`) come from there.
+   platforms, budgets, ownership tables and paths (`<godot-exe>`, `<project>`) come from there. The rules may also
+   live in OpenChamber project knowledge notes.
 2. **Read `project.godot`**: `config/features` (engine version, renderer), `[autoload]`, `[shader_globals]`,
    `[input]`, `[rendering]`. Those sections are the project's contracts.
 3. **House rules win** over the generic code in the references (end of this file).
 
-## Godot has no official MCP
+## How an agent drives Godot
 
-Agents drive Godot through the command line: headless `-s` scripts for logic and checks, `--import`, `--export-*`,
-Movie Maker for pictures. Everything about running Godot from an agent is in the `godot-cli-testing` skill. Blender
-has an MCP; see `godot-asset-pipeline`.
+- **The Godot MCP** when the project's `opencode.json` has a `godot` block (Code Mode, `tools.godot.*`):
+  `script_check` is the script check; `game_run` and the live-node tools run the game.
+- **The command line** otherwise, and always for headless check scripts, `--import` and `--export-*`.
+- Pictures: scripted capture scenes first, Movie Maker for video.
+
+Everything is in the `godot-cli-testing` skill. Blockbench and Blender have MCPs too; see `godot-asset-pipeline`.
 
 ## Routing
 
@@ -37,10 +41,11 @@ has an MCP; see `godot-asset-pipeline`.
 | Settings, presets, save files, `user://` | `references/saving-and-settings.md` |
 | Buses, players, ambience, import settings for sound | `references/audio.md`; sourcing in `godot-asset-pipeline` |
 | CharacterBody3D, collision layers, raycasts, terrain collision, Jolt | `references/physics.md` |
-| Headless tests, Movie Maker shots, metrics, perf A/B, soak, regression, PowerShell | the `godot-cli-testing` skill |
+| Godot MCP, headless tests, scripted captures, Movie Maker, metrics, perf A/B, soak, regression, PowerShell | the `godot-cli-testing` skill |
+| Rust GDExtension: build script, locked DLL, heavy queue | `references/gdextension-rust.md` |
 | Environment, sky, clouds, water, foliage, weather, seasons, matching a reference | the `godot-rendering-look` skill |
 | Frame time, budgets, quality presets, profiling, LOD, CPU throttling | the `godot-performance` skill |
-| glTF import, procedural models, Blender, Poly Haven, licences, Git LFS | the `godot-asset-pipeline` skill |
+| glTF import, Blockbench / generator / Blender models, Poly Haven, licences, Git LFS | the `godot-asset-pipeline` skill |
 | Export presets, include filters, the exported-build smoke test | `workflows/export-checklist.md` |
 | Fix a bug, an error in the log | `workflows/debug-loop.md` |
 | Review code | `workflows/code-review.md` |

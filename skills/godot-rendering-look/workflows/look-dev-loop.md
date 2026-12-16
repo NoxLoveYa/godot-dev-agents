@@ -6,7 +6,7 @@
 2. **Baseline.** One shot of today's look at that camera and state; `metrics.py` on it; a contact sheet against the
    reference. Write what misses, item by item. This is the "before" of the round.
 3. **Find the owner of each miss** in the ownership table (sky shader, look table row, water export, foliage
-   uniform, Environment field). A miss in a field you do not own is a note for the dispatcher.
+   uniform, Environment field). A miss in a field you do not own is a note for the orchestrator.
 4. **Tune cheaply.** Sky and grade on the sky-only shot scene; materials on a material preview scene; values through
    override arguments (`--look=key=value`, `--env=prop:value`, `--mat=key=value`) before editing defaults. One variable
    group at a time; keep a log (change, metric deltas).
@@ -18,7 +18,9 @@
    `after_*` pairs.
 8. **Cost** only if the brief carries a budget from the owner: interleaved A/B (`godot-performance`).
 
-Windowed runs throughout: batch them (one runner script per round), one Godot window at a time, and report how many ran.
+Windowed runs throughout: prefer a scripted capture scene (`godot-cli-testing`, `references/scripted-captures.md`: one
+launch, many shots, `gpu_ms` per shot; the same camera and time before and after), batch them, and report how many
+launches ran.
 
 ## Common misses and their usual owners
 

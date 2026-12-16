@@ -1,7 +1,7 @@
 # Timing a Godot frame from a script (windowed)
 
-Frame time needs a real GPU: these are windowed runs. Run them only when the owner asked, one at a time, never next to
-another agent's windowed run if you can avoid it.
+Frame time needs a real GPU: these are windowed runs. Run them only when the owner asked. A timing run is the exception to "start runs together": it runs alone, never next to
+another run or another agent's windowed run, or the numbers mean nothing.
 
 ## Reading GPU and CPU time
 

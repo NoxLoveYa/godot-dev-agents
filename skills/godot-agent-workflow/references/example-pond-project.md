@@ -25,7 +25,8 @@ fish that hide in plant beds), CC0 assets, and a shallow-water look matched to a
 - Settings takes the first `DirectionalLight3D` child of the world root as the sun: extra lights must not be direct
   children of Main.
 - Settings scales vegetation through builder nodes that are direct children of Main.
-- No git at the time: parallel agents shared one working tree, so file ownership had to be strictly disjoint.
+- No git at the time: parallel agents shared one working tree, so file ownership had to be strictly disjoint. With
+  git, each code package gets its own worktree; ownership of shared files stays strict.
 
 ## Packages
 
@@ -38,6 +39,21 @@ fish that hide in plant beds), CC0 assets, and a shallow-water look matched to a
 | E: living pond, fish AI | pond-life generator, plant builder, aquatic assets, life scripts / scenes / shaders, overlay include (replaces stub); edits fish scripts | generator deterministic, counts ±15%; every submerged plant below the water in its band; fleeing roach end in a bed ≥ 60%; dusk surface events ≥ 2x noon; shallows shot vs the underwater-plants reference: underwater hue 60-110°, ≥ 8% lime pixels, deep control 180-210° |
 | F: audio, integration, perf, acceptance | ambience mixer, bus layout, audio assets and credits, audio test, acceptance runner, CREDITS.md merge; edits Settings, options menu, player, HUD, main scene | headless audio weights per scene, thunder delay = distance / 343 ± 0.05 s; full shot set with metrics and verdicts; perf matrix Low-Ultra x 5 views, High ≥ 60 fps; 10-minute soak clean |
 
+## Who got which brief (current roster)
+
+| WP | Agents |
+|---|---|
+| A: contracts, tooling | `dev` (autoload, module loader, test and capture harness); `design` merged the contracts into the doc |
+| B: sky, key light, golden hour | `gd-look` (sky shader, look table, captures vs the references); `dev` for the LUT baker and the look test |
+| C: weather FX | `gd-look` (rain, snow, mist shaders, ripple include); `dev` for the weather test |
+| D: seasons, surfaces, ice | `gd-look` (rock and ice shaders, surface include); `dev` for the ice sheet and the season test |
+| E: living pond, fish AI | `gd-world` (pond-life generator, plant scatter); `gd-modeller` (aquatic plants, via Blockbench); `dev` (life scripts, fish AI) |
+| F: audio, integration, acceptance | `gd-audio` (ambience layers, sourcing, buses); `dev` (mixer, Settings, acceptance runner); `chores` (credits merge, commits) |
+| After the wave | `audit` on the diff; `gd-look` polish rounds; owner hand test |
+
+Each code-writing package ran in its own worktree and branch; the orchestrator merged them in order and committed. The
+shared files (main scene, `project.godot`, Settings, bus layout, `CREDITS.md`) belonged to WP-F alone.
+
 ## What went wrong and became rules
 
 - A test overwrote and deleted a real scene -> tests never write `res://`.
@@ -46,8 +62,8 @@ fish that hide in plant beds), CC0 assets, and a shallow-water look matched to a
 - Fauna and fish tests flaked -> `--fixed-fps 60`, seeds before deferred spawns.
 - Windowed shots stole the owner's focus from a fullscreen game -> headless first, batched windowed runs with a
   warning; window-guard scripts did not help.
-- Movie Maker on a GPU shared by several agents ran at about one frame per minute -> fewer, batched shots; sky-only
-  shot scene for sky tuning (seconds instead of minutes).
+- Movie Maker on a GPU shared by several agents ran at about one frame per minute -> fewer launches with many
+  shots each (a scripted capture scene); sky-only shot scene for sky tuning (seconds instead of minutes).
 - The overcast deck built from cumulus noise showed bright holes -> a separate slab model for closed decks.
 - Exports lost data files, listed `.import` names, and dropped exported array values -> include filter,
   `ResourceLoader.list_directory`, text resources not converted, a smoke test with `--main-pack`.

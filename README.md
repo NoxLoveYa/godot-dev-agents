@@ -1,95 +1,72 @@
 # godot-dev-agents
 
-OpenCode / OpenChamber agents and skills for building a Godot 4 game with Claude and DeepSeek. Switch to the
-`godot-dev` agent and prompt as usual: it splits each request by kind of work and hands every part to a subagent whose
-model and effort are fixed in its file, so the right model does each job whatever model you would otherwise have
-picked. The skills are the knowledge base the agents load: Godot architecture, headless testing, realistic rendering,
-performance, the asset pipeline and the multi-agent workflow, written from the lessons of a realistic Godot 4.7
-project (a forest-pond game) built with this method.
+OpenCode / OpenChamber agents and skills for building a Godot 4 game. Pick `gd-orchestrator` in the agent list and
+prompt as usual. It is the [opencode-agents](https://github.com/NoxLoveYa/opencode-agents) Orchestrator plus Godot
+rules: it sends look, world, sound, video and asset work to the Godot specialists below, and everything else (code,
+design, review, git, web, writing) to the opencode-agents workers. The skills are the knowledge base every agent
+loads: Godot architecture, the Godot MCP and headless testing, realistic rendering, performance, the asset pipeline and
+the multi-agent workflow.
 
 | Work | Agent | Model, effort |
 |------|-------|---------------|
-| Dispatch, game design, planning, architecture, contracts, briefs, checking results | `godot-dev` (primary) | Opus 5.5, high |
-| Routine coding: GDScript / C# / tool scripts, features with a decided design, refactors, tests | `gd-coder` | Sonnet 5.5, high |
-| Hard coding: new systems, unknown-cause bugs, networking, saves, performance, engineered shaders, code review | `gd-coder-deep` | Opus 5.5, high |
+| Dispatch, planning, contracts, briefs, checking results | `gd-orchestrator` (primary) | Opus 5.5, high |
 | Look development: shaders, lighting, Environment, post, water / sky / foliage, matching reference images | `gd-look` | Opus 5.5, high |
-| Research: questions and option comparisons from the code, Godot docs and web (changes nothing) | `gd-research` | Opus 5.5, medium |
-| Assets: plans, briefs, import settings, checks of contracts and renders | `gd-model-lead` | Opus 5.5, high |
-| Assets: builds one asset in Blender or with a Python generator | `gd-modeller` | DeepSeek V4.1 Flash Free (OpenCode), high |
-| The same, when the free model is rate-limited | `gd-modeller-go` | DeepSeek V4.1 Flash (OpenCode Go), high |
 | World assembly: terrain, scatter / MultiMesh vegetation, placing scenes, layout checks | `gd-world` | Opus 5.5, high |
 | Sound: CC0 / PD sourcing with licences, processing, buses, ambience mixers, credits | `gd-audio` | Sonnet 5.5, high |
 | Trailers, showcase clips, in-game cinematics (Movie Maker + ffmpeg) | `gd-video` | Opus 5.5, high |
-| One-shot review of a diff or the repo (changes nothing) | `gd-audit` | Opus 5.5, high |
-| Mechanical: decided edits, re-runs, exports, docs write-back, commits, renames | `gd-mechanic` | Haiku 5.5, high |
+| Assets: plans and builds them in Blockbench, Python generators or Blender; import settings; checks | `gd-modeller` | Opus 5.5, high |
+| Code (GDScript, shaders, tools, tests, Rust GDExtension), design, review, git, web, writing | opencode-agents: `dev`, `design`, `audit`, `chores`, `web`, `writer` | see that repo |
 
-Every subagent is prefixed `gd-`, so this pack installs next to the Roblox pack's `dev-*` agents without collisions.
+The Godot pack ships only the specialists; generic roles come from opencode-agents, so the two packs never drift
+apart. Briefs to `dev` and `audit` name the Godot skills to load.
 
 ## Skills
 
 | Skill | What it holds |
 |---|---|
-| `godot-game` | hub: project layout, scenes / signals / autoloads / resources, GDScript style, architecture patterns (contracts, global shader uniforms, module scenes, GameFlow, Settings presets), UI and gamepad, saving, audio, Jolt physics, sharp edges, export checklist, an `AGENTS.md` skeleton for your project |
-| `godot-cli-testing` | headless `-s` tests, `--fixed-fps` determinism, Movie Maker shots, contact sheets and metrics against reference images, interleaved GPU A/B, soak and regression runners, PowerShell traps |
-| `godot-rendering-look` | Forward+ realism: Environment (AgX, SDFGI, fog, glow), physical-atmosphere sky with amortised volumetric clouds, water (refraction, absorption, ripples, underwater), foliage and vegetation at scale, weather and seasons through globals, the look-dev loop |
-| `godot-performance` | budgets, profiling, measured lessons (LOD fade margins, SDFGI cascades, shadow gating, sky radiance), quality presets and live scaling, CPU patterns |
-| `godot-asset-pipeline` | glTF import and `.import` patching, procedural generators in Python / numpy (skinned glTF), the Blender MCP route, Poly Haven API, licences and credits, Git LFS, exports |
-| `godot-agent-workflow` | design doc -> contracts package -> parallel waves with file ownership -> integration -> polish -> audit; brief templates per role; a worked example |
+| `godot-game` | hub: project layout, scenes / signals / autoloads / resources, GDScript style, architecture patterns, UI and gamepad, saving, audio, Jolt physics, GDExtension in Rust, sharp edges, export checklist, an `AGENTS.md` skeleton for your project |
+| `godot-cli-testing` | the Godot MCP (script check, live runs, node reads and writes), headless `-s` tests, `--fixed-fps` determinism, scripted capture scenes, Movie Maker, metrics against reference images, GPU A/B, parallel runs, PowerShell and encoding traps |
+| `godot-rendering-look` | Forward+ realism: Environment, physical-atmosphere sky with volumetric clouds, water, foliage and vegetation at scale, weather and seasons, the look-dev loop |
+| `godot-performance` | budgets, profiling, measured lessons, quality presets and live scaling, CPU patterns |
+| `godot-asset-pipeline` | the Blockbench MCP route, procedural generators in Python / numpy, the Blender MCP route, glTF import and `.import` patching, CC0 sourcing, licences and credits, Git LFS, exports |
+| `godot-agent-workflow` | design doc, contracts package, parallel waves in worktrees with file ownership, integration, polish, audit; brief templates per role; a worked example |
 
 ## Install
 
-Agents: copy the files in `agents/` to one of
+```powershell
+git clone --recurse-submodules https://github.com/NoxLoveYa/godot-dev-agents.git
+./install.ps1
+```
 
-- `<your project>/.opencode/agents/`: this project only, and everyone who clones it gets them.
-- `~/.config/opencode/agents/`: every project on your machine.
+`install.ps1` installs the opencode-agents pack from the `opencode-agents` submodule, then the gd-* agents and the
+skills, into `~/.config/opencode/`. It builds the installed `gd-orchestrator.md` from the opencode-agents Orchestrator
+and the Godot section of `agents/gd-orchestrator.md`, and removes installed agents this pack no longer ships. To take a
+newer opencode-agents, run `git submodule update --remote opencode-agents`, commit the new pointer, and install again.
 
-Skills: copy the folders in `skills/` to `~/.claude/skills/` (or your project's skill folder, e.g.
-`<your project>/.claude/skills/` or `.opencode/skills/`, whichever your setup reads).
+Then give your project its rules: copy `skills/godot-game/templates/AGENTS.md` to the repo root and fill it in, or keep
+the same facts in OpenChamber project notes. They name the engine version, the Godot executable (ideally from an
+environment variable such as `GODOT_EXE`), the check scripts, the run flags and the release rules.
 
-Then copy `skills/godot-game/templates/AGENTS.md` to your repo root and fill it in: engine version, the path to your
-Godot executable (`<godot-exe>`, ideally from an environment variable such as `GODOT_EXE`), the project folder, the
-ownership table and the checks.
-
-Reload the project in OpenChamber (or restart OpenCode), then pick `godot-dev` in the agent list.
-`opencode debug agents` shows whether they loaded and which model each one resolved to.
+Reload the project in OpenChamber (or restart OpenCode), then pick `gd-orchestrator`.
 
 ## Models
 
-The ids use the Claude Agent provider (`claude-agent/opus`, `claude-agent/sonnet`, `claude-agent/haiku`) and OpenCode
-for DeepSeek (`opencode/deepseek-v4.1-flash-free`, `opencode-go/deepseek-v4.1-flash`). To save usage,
-`gd-model-lead` sends every brief to the free `gd-modeller` first and moves it to the paid `gd-modeller-go` only when
-the free model hits its rate or usage limit; the next brief tries the free one again. On another provider, change the
-`model:` line in each file to that provider's id (`opencode models` lists them); the part after `#` is the effort.
+Every agent uses the Claude Agent provider (`claude-agent/opus`, `claude-agent/sonnet`); the part after `#` is the
+effort. On another provider, change the `model:` line in each file (`opencode models` lists the ids).
 
-## How it stays on the right models
+## MCP servers
 
-- Each subagent's model is set in its file, not chosen at run time.
-- The dispatcher may only spawn the ten `gd-*` role agents; the two modellers are reached only through
-  `gd-model-lead`. Each subagent may spawn only what its role needs (mostly `gd-mechanic`), so no agent re-dispatches
-  its own work. `gd-research` and
-  `gd-audit` cannot edit files.
-- Briefs are self-contained and results are checked before they are reported. One subagent session does one brief
-  and is never resumed: a change, a fix or a re-review goes to a new session with a rebuilt brief, each sized to fit in
-  200k tokens, and a running subagent finishes its brief whatever its context size.
-- Briefs list the files each worker owns; within a wave no two workers own the same file.
-- A model that can't be reached is reported to you; no agent silently does another role's work.
-- Your project's `AGENTS.md` wins where it sets its own roles, models or rules. An explicit instruction for one task
-  ("do it yourself", another model) wins for that task.
-
-## Godot has no official MCP
-
-The agents drive Godot through its command line: headless `-s` scripts for logic and checks, `--import`,
-`--export-*`, and Movie Maker (`--write-movie`) for screenshots and video. Optional MCP servers:
-
-- **Blender MCP** (any server that runs `bpy` in a live Blender): gives `gd-model-lead` / `gd-modeller` hands in
-  Blender. Without it they use the procedural Python route.
+- **Godot MCP** (`godot-mcp.exe` and its `addons/godot_mcp` editor plugin), set per project in `opencode.json`. It
+  gives the script check, live runs, screenshots and node reads and writes; scene and project-setting edits need the
+  editor plugin connected. See `godot-cli-testing`.
+- **Blockbench MCP**: the first route for voxel and low-poly models. See `godot-asset-pipeline`.
+- **Blender MCP** (any server that runs `bpy` in a live Blender): the route for hand-shaped meshes.
 
 ## Windowed runs can steal focus
 
-Every Godot run without `--headless` (Movie Maker shots, frame-time measurements, video capture) opens a focusable
-window that can pull you out of a fullscreen game. External window-guard scripts and project no-focus settings did not
-prevent it in practice. The agents prefer `--headless`, batch windowed runs, and the dispatcher asks you before work
-that opens Godot windows. If you play on the same machine, say so in your project's `AGENTS.md`.
+Every Godot run without `--headless` (captures, Movie Maker, frame-time measures) opens a focusable window that can
+pull you out of a fullscreen game. The agents prefer `--headless`, batch windowed runs, and the orchestrator asks you
+before work that opens Godot windows.
 
 ## Credits and inspiration
 

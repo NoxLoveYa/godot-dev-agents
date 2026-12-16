@@ -1,6 +1,7 @@
 # Blender route (Blender MCP)
 
-Use Blender for hand-shaped meshes, sculpts, retopology of scans, and when an artist will keep editing the asset. The
+Third in the route order (after Blockbench and Python generators): use Blender for hand-shaped meshes, sculpts and
+retopology of scans, and when an artist will keep editing the asset. The
 Blender MCP server runs Python in a live Blender with the full `bpy` API; in OpenCode it is often reached through a
 code-mode `execute` tool (`tools.blender.*`). List the tools first.
 
@@ -8,7 +9,7 @@ code-mode `execute` tool (`tools.blender.*`). List the tools first.
 
 - One script per asset (`tools/models/<id>.py`) that builds the asset from scratch on a shared kit of helpers; the MCP
   call runs that script, so a rebuild is one call and the asset is reviewable as code. Never edit the kit or another
-  asset's script in a parallel wave.
+  asset's script in a parallel wave. Blender is one live app: one agent drives it at a time.
 - Look up shader nodes by type, never by name (names are localised):
   `next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")`. Read enum identifiers from `bl_rna` instead of
   hard-coding them.

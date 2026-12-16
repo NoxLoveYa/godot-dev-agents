@@ -2,8 +2,12 @@
 
 ## Regression runner (`tools/<area>/regress.ps1 [-Only a,b] [-Retry]`)
 
-- An ordered table `name -> (script, extra flags)`; each test runs **serially** (tests share `user://` files and the
-  import cache), headless, with its flags (`--fixed-fps 60` for behaviour tests).
+- A table `name -> (script, extra flags)`; every test is headless with its flags (`--fixed-fps 60` for behaviour
+  tests). **Independent tests start at the same time** (one process each, PIDs kept, a cap per test), never one behind
+  another. Run the import once first so the processes do not race on the import cache.
+- A test that shares a file it writes (a `user://` file, a fixed output path) gets its own path (a temp folder per
+  test, `persist = false`) or, when it cannot, runs alone after the others. Where the machine allows one job per
+  checkout, each run gets its own detached worktree (`git worktree add --detach <dir> <commit>`), removed after.
 - Per test: log to `out/regress_<name>.txt`; count `^\s*PASS\b` and `^\s*FAIL\b` lines; count engine errors
   (`SCRIPT ERROR|Parse Error|^ERROR:` minus the exit-time leak lines); exit code; wall time; the last summary line.
 - One summary line per test, then `<n> test(s) failed`; exit 1 if any failed.
@@ -34,4 +38,5 @@ a season cycle, for N simulated minutes:
   after minute 2 (minutes 0-2 build caches); orphans grow by at most 20; the log holds no engine `ERROR` / `WARNING`
   lines (the runner greps it, ignoring the exit-time leak lines).
 
-A windowed soak (`-Windowed`) is the same with the renderer on; only when the owner asks.
+A windowed soak (`-Windowed`) is the same with the renderer on; only when the owner asks. A soak is long: start it
+with the regression tests, not after them, and put it through the machine's heavy queue when it has one.

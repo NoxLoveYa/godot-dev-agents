@@ -44,6 +44,23 @@ Windowed Godot runs open a focusable window. Neither external window-guard scrip
 nor the project's no-focus overrides stopped it from stealing focus from a fullscreen game in practice. Prefer
 `--headless`; when windowed runs are needed, warn the owner, batch them, and run them when the owner is not playing.
 
+## Processes
+
+- Kill Godot **by PID only** (the PID you got from `Start-Process -PassThru`), never by window title or image name:
+  the owner's editor and other agents' games are Godot too. `godot-mcp.exe` is the MCP server, not Godot.
+- Every started process gets a cap: wait with `WaitForExit(<ms>)`, then stop the PID (`Stop-Process -Id`;
+  `taskkill /T /PID` when it has children).
+- Capture game windows only, never the screen.
+
+## Encoding (Windows PowerShell 5)
+
+- Write non-ASCII text (accents, dashes, quotes, symbols) **only with the agent's write / edit tools**. Never
+  `Set-Content`, `Out-File` or `>`: they re-encode the text.
+- PowerShell 5 reads a UTF-8 file without a BOM as ANSI, so a `.ps1` with literal non-ASCII characters is misread.
+  Inside scripts build such characters from codes: `[char]0x2014`.
+- Before you report, grep the files you changed for mojibake (the typical marks are U+00E2 U+20AC, U+00C3 and U+00C2):
+  `rg -n "\x{00E2}\x{20AC}|\x{00C3}|\x{00C2}" <paths>`; any hit is a bug to fix.
+
 ## Python next to Godot
 
 - Run tool scripts with `python -I` (isolated: no current-folder imports), never from a folder with stray `.py` files.
