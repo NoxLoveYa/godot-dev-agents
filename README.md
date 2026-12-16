@@ -56,9 +56,10 @@ effort. On another provider, change the `model:` line in each file (`opencode mo
 
 ## MCP servers
 
-- **Godot MCP** (`godot-mcp.exe` and its `addons/godot_mcp` editor plugin), set per project in `opencode.json`. It
-  gives the script check, live runs, screenshots and node reads and writes; scene and project-setting edits need the
-  editor plugin connected. See `godot-cli-testing`.
+- **Godot MCP** ([orebron/godot-mcp](https://github.com/orebron/godot-mcp): a binary plus the `addons/godot_mcp`
+  editor plugin from the same release), set per project in `opencode.json`. It gives the script check, live runs,
+  screenshots and node reads and writes; scene and project-setting edits need the editor plugin connected. Setup and
+  use: `skills/godot-cli-testing/references/godot-mcp.md`.
 - **Blockbench MCP**: the first route for voxel and low-poly models. See `godot-asset-pipeline`.
 - **Blender MCP** (any server that runs `bpy` in a live Blender): the route for hand-shaped meshes.
 

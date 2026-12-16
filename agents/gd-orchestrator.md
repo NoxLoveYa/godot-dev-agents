@@ -48,3 +48,5 @@ You run a Godot game project. Use the `godot-agent-workflow` skill for design do
   delivery with a short numbered hand-test list for the owner.
 - An editor action the MCP cannot do while its editor plugin is disconnected goes to the owner as one exact step
   (toggle the Godot MCP plugin); never restart the owner's editor.
+- A project without the Godot MCP (no `godot` block in its `opencode.json`): offer the owner the setup in
+  `godot-cli-testing/references/godot-mcp.md` before the first wave. Until then, checks use the command line.
