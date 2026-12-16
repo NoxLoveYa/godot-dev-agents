@@ -35,13 +35,18 @@ apart. Briefs to `dev` and `audit` name the Godot skills to load.
 
 ```powershell
 git clone --recurse-submodules https://github.com/NoxLoveYa/godot-dev-agents.git
-./install.ps1
+./install.ps1                                    # the opencode-agents pack, for every project
+./install.ps1 -Project C:\Games\MyGodotGame      # and, for that project: the gd-* agents and the Godot skills
 ```
 
-`install.ps1` installs the opencode-agents pack from the `opencode-agents` submodule, then the gd-* agents and the
-skills, into `~/.config/opencode/`. It builds the installed `gd-orchestrator.md` from the opencode-agents Orchestrator
-and the Godot section of `agents/gd-orchestrator.md`, and removes installed agents this pack no longer ships. To take a
-newer opencode-agents, run `git submodule update --remote opencode-agents`, commit the new pointer, and install again.
+The first line installs the opencode-agents pack from the `opencode-agents` submodule into `~/.config/opencode/`, and
+removes global copies of this pack an older version installed. `-Project` (one folder or several, each with a
+`project.godot`) copies the gd-* agents into `<project>/.opencode/agents/` and the skills into
+`<project>/.opencode/skills/`, and lists both in the project's `.git/info/exclude` so they are never committed.
+Outside a set-up project the Godot agents and skills stay off, so they cost no context in your other projects. The
+installed `gd-orchestrator.md` is built from the opencode-agents Orchestrator and the Godot section of
+`agents/gd-orchestrator.md`. After a `git pull` here, run `-Project` again. To take a newer opencode-agents, run
+`git submodule update --remote opencode-agents`, commit the new pointer, and install again.
 
 Then give your project its rules: copy `skills/godot-game/templates/AGENTS.md` to the repo root and fill it in, or keep
 the same facts in OpenChamber project notes. They name the engine version, the Godot executable (ideally from an
