@@ -2,7 +2,8 @@
 
 Movie Maker (`--write-movie`) renders every frame at a fixed time step regardless of GPU speed, so a screenshot or a
 clip is deterministic and complete even when the GPU is shared. It needs a window: every shot is a **windowed run**
-(focus warning, `../SKILL.md` rule 2).
+(focus warning, `../SKILL.md` rule 2). For plain stills prefer a scripted capture scene (`scripted-captures.md`: one
+launch, many shots, GPU time per shot); keep Movie Maker for video and frame-perfect sequences.
 
 ## Command
 
@@ -16,7 +17,7 @@ clip is deterministic and complete even when the GPU is shared. It needs a windo
 - Frames: 90+ before the shot frame so SDFGI, TAA and temporal volumetric fog settle (120 is a safe default; more for
   a scene that streams or fades in).
 - Expect long runs on a shared GPU (in the worst case about one frame per minute with several agents rendering):
-  batch shots in one runner script and run them back to back.
+  batch shots in one runner script (one launch for many shots where the harness allows it).
 
 ## The shot harness (kept outside `res://`)
 

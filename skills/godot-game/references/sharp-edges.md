@@ -12,7 +12,7 @@ Each row cost the reference project a pass. **(4.7.2)** = verified on Godot 4.7.
 | Non-deterministic behaviour tests | fish and fauna tests passed or failed by run | `--fixed-fps 60`; seed every RNG **before** deferred spawns; a deterministic flag on spawners |
 | Time does not run in a headless main-scene test | systems that advance only while PLAYING stayed still | start the game through the state machine first |
 | Parallel agents in one working tree | lost edits when two agents wrote one file | exact file ownership per package; notes for files you do not own |
-| Shared `user://` between headless tests | tests run in parallel clobbered each other's files | run the regression set serially |
+| Shared `user://` between headless tests | tests run in parallel clobbered each other's files | each test gets its own temp path and `persist = false`; only a test that truly shares a written file runs alone |
 
 ## Windows and the CLI
 

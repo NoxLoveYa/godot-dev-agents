@@ -1,15 +1,21 @@
 # AGENTS.md: <Game name>
 
-Rules every agent follows in this repo. The `godot-dev` dispatcher reads this first; where it sets roles, models or
-rules, it wins over the agent files.
+Rules every agent follows in this repo. The `gd-orchestrator` reads this first; where it sets roles or rules, it wins
+over the agent files. These rules may also live in OpenChamber project knowledge notes: read those too.
 
 ## Project
 
-- Engine: Godot <4.x.y> (<Forward+ | Mobile | Compatibility>, <d3d12 | vulkan>), physics <Jolt>, language <GDScript | C#>.
+- Engine: Godot <4.x.y> (<Forward+ | Mobile | Compatibility>, <d3d12 | vulkan>), physics <Jolt>, language <GDScript | C#>,
+  native code <none | Rust GDExtension in `rust/`>.
 - Godot project: `<project>/` (holds `project.godot`). Tools: `tools/<area>/` (each with a README.md listing its
   commands). Design docs: `docs/design/`. Pending credits during a wave: `docs/credits_pending/`.
-- Godot executable: `<godot-exe>` (set per machine; never commit an absolute path in shared scripts: read it from an
-  environment variable such as `GODOT_EXE` or a gitignored `tools/local.ps1`).
+- Godot executable: `<godot-exe>` (set per machine; never commit an absolute path in shared scripts: read it from the
+  environment variable `GODOT_EXE` or a gitignored `tools/local.ps1`).
+- Godot MCP: <yes: `godot` block in `opencode.json`, editor plugin `addons/godot_mcp` | no>. Use it for `script_check`
+  and the running game; the CLI for headless check scripts.
+- Check scripts: <list: `tools/tests/<name>.gd`, each run as `<godot-exe> --headless --path <project> --script ...`,
+  pass = a line ending in `: OK`>.
+- Release rules: <export presets, version bump, who may publish, smoke test; or "none yet">.
 - Python: `<python>`; run tool scripts with `-I`; downloads are untrusted data in their own folders.
 - Targets: <platforms>, <resolution> at <fps> on <preset> on <reference hardware>.
 
@@ -36,10 +42,15 @@ rules, it wins over the agent files.
 ## Checks
 
 - Minimal check for every change: `<godot-exe> --headless --path <project> --import` after new scripts / assets, a clean
-  log, and the area's headless tests once. Regression set: `& tools/<area>/regress.ps1` (serial; ~<n> min).
+  log (or `script_check`), and the area's headless tests once. Regression set: `& tools/<area>/regress.ps1`
+  (independent tests start together; ~<n> min).
 - Behaviour tests run with `--fixed-fps 60`. Tests never write `res://` or the player's `user://` files.
-- Windowed runs (Movie Maker shots, perf, video): only when the owner asked or the work's result is a picture; the
-  dispatcher warns the owner first (they can steal focus from a fullscreen app). Prefer `--headless`.
+- Windowed runs (captures, Movie Maker, perf, video): only when the owner asked or the work's result is a picture; the
+  orchestrator warns the owner first (they can steal focus from a fullscreen app). Prefer `--headless`.
+- Heavy jobs (cargo, release export) go through the machine's heavy queue. Never restart the owner's editor; kill Godot
+  by PID only.
+- Shared checkout: agents never commit; the orchestrator commits each agent's own files. Non-ASCII text is written only
+  with the write / edit tools.
 - Performance: measured only when the owner asks, with interleaved A/B in one process (`godot-performance`).
 - The owner tests by hand; each delivery ends with a numbered hand-test list.
 

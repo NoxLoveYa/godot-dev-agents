@@ -1,14 +1,16 @@
-# Brief templates per role
+# Brief templates per agent
 
-Every brief is self-contained (the worker has never seen the thread) and ends with the **Waiting rule** and the **One
-brief, one session** rule pasted verbatim from the dispatcher's file.
+Every brief is self-contained (the agent has never seen the thread) and ends with the rules the project's agent files
+set for waiting on long commands and for **one brief, one session**, pasted verbatim. The agent never commits in a
+shared checkout; code-writing briefs run in their own worktree and branch.
 
 ## Common header
 
 ```
 Goal: <one or two sentences>.
 Project: <project> (Godot <version>, <renderer>). Read first: AGENTS.md, <design doc §§>, <tools/<area>/README.md>.
-Godot: <godot-exe> (headless unless this brief allows windowed runs).
+Godot: <godot-exe> (env GODOT_EXE); Godot MCP: <yes | no>. Headless unless this brief allows windowed runs.
+Workspace: <own worktree <dir> on branch <name> | the shared checkout>.
 Owns: <files you may create or edit>. Reads only: <files>. Never edits: <shared files>.
 Contracts to keep: <node paths, groups, signals, method names, globals, data formats>.
 Decisions already made: <list; do not reopen>.
@@ -16,18 +18,19 @@ Done when: <the check, with its command and expected output>.
 Report: files changed (one line each), check output (decisive lines), notes for files you do not own, open items.
 ```
 
-## gd-coder / gd-coder-deep
+## dev (GDScript, shaders that are code, Rust GDExtension, tests)
 
 ```
 <header>
 Change: <the feature, with the design numbers it uses and where they live (a const table, a resource)>.
 Tests: add <test_x.gd> cases: <case: setup, expected value and bound>; run with --fixed-fps 60, seeded.
-Minimal check only: --import, clean log, <tests> once. No windowed runs, shots or perf measures.
+Minimal check only: script_check (or --import) clean, <tests> once. No windowed runs, captures or perf measures.
 ```
 
-For gd-coder-deep on a bug: the owner's report verbatim, the reproduction idea, "at most 5 attempts, running log".
-For a performance task the owner asked for: their words quoted, the views, the preset, the method (interleaved A/B,
-variants that remove things), the budget.
+- A bug: the owner's report verbatim, the reproduction idea, "at most 5 attempts, running log".
+- A performance task the owner asked for: their words quoted, the views, the preset, the method (interleaved A/B,
+  variants that remove things), the budget.
+- Rust: the crate, the build script, "heavy queue for cargo; never restart the owner's editor".
 
 ## gd-look
 
@@ -35,21 +38,22 @@ variants that remove things), the budget.
 <header>
 Reference: <tools/ref/x.jpg> (or the checklist <file>). Must show: <items>.
 Numeric checks: <metrics.py check names and bounds>.
-Cameras and state: <cams.json names>, <--hour --season --weather>, quality <n>, frames <120+>.
-Windowed runs allowed: yes, about <n> shots (owner cleared: "<their words>"). One window at a time, batch them.
+Shots: <shots.json names: camera, time, season, weather>, quality <n>, wait frames <120+>.
+Windowed runs allowed: yes, about <n> launches (owner cleared: "<their words>"). Many shots per launch.
 You own: <shaders, look table rows, exports>. You do not write: <fields other owners hold>.
-Report: shots, contact sheets, metrics table, verdict per must-show item, what still misses and why.
+Report: shots, contact sheets, metrics table with gpu_ms, verdict per must-show item, what still misses and why.
 ```
 
-## gd-model-lead
+## gd-modeller
 
 ```
 <header>
 Assets: <list with one line each: role in the game, seen from where, size, budget>.
-Route preference: <generator | Blender | library>. Art direction: <references, palette, "never" list>.
-Import: <loop modes, LODs, texture compression>. Contracts: <bone names, animation names, node names the code uses>.
-Free first: gd-modeller, gd-modeller-go only on a rate or usage limit.
-Report: per asset: paths, contract output, renders, credits rows.
+Route: Blockbench MCP first, then Python generator, then Blender MCP; deviation only with a reason in the plan.
+Art direction: <references, palette, "never" list>. Import: <loop modes, LODs, texture compression>.
+Contracts: <bone names, animation names, node and group names the code uses>.
+Plan first (workflows/asset-brief.md in godot-asset-pipeline), then build and check.
+Report: per asset: the "did not go as briefed" list, paths, contract output, renders, credits rows.
 ```
 
 ## gd-world
@@ -75,22 +79,30 @@ Bus layout: <owned by this brief | read only>. Headless test: <weights per scene
 ```
 <header>
 Purpose: <pitch | store trailer | devlog clip>. Length: <s>. Must show: <beats>. Music: <original | CC0 track>.
-Windowed recording allowed: yes, about <n> min of capture (owner cleared).
+Windowed recording allowed: yes, about <n> min of capture (owner cleared). Game windows only.
 Director scripts live in: <tools/video/>. No gameplay code changes.
 ```
 
-## gd-audit
+## audit
 
 ```
 Scope: <diff of WP-B..E | branch | whole repo>. Rules to judge against: AGENTS.md, <design doc ownership tables>.
 Focus: <correctness, contracts, export risks, per-frame cost, tests>. One pass; findings ranked with path:line.
 ```
 
-## gd-mechanic
+## chores (commits, merges, doc write-back)
 
 ```
 Steps (in order, exactly):
-1. <command or edit with the exact lines>
+1. <command or edit with the exact lines; or: merge branch <name> into <base>>
 2. git add <paths>; git commit -m '<message>'
 Report each command's output (decisive lines) and the commit hash. Stop and report on any failure.
 ```
+
+## web, writer, design
+
+- `web`: the question, what a good answer holds (versions, licences, links), where to write the result. No personal
+  or project names in requests to outside services.
+- `writer`: the text's reader, purpose, length, source facts; write with the write / edit tools (encoding).
+- `design`: the owner's words, the constraints found, the template to fill (`design-doc-template.md`), open questions
+  with defaults.
