@@ -67,6 +67,9 @@ effort. On another provider, change the `model:` line in each file (`opencode mo
   use: `skills/godot-cli-testing/references/godot-mcp.md`.
 - **Blockbench MCP**: the first route for voxel and low-poly models. See `godot-asset-pipeline`.
 - **Blender MCP** (any server that runs `bpy` in a live Blender): the route for hand-shaped meshes.
+  Blender technique and styles come from
+  [blender-dev-agents](https://github.com/NoxLoveYa/blender-dev-agents): install it once and `gd-modeller` loads its
+  `blender-hub` skill; pick its `blender` agent to learn Blender or work in it directly.
 
 ## Windowed runs can steal focus
 
@@ -77,6 +80,7 @@ before work that opens Godot windows.
 ## Credits and inspiration
 
 - The structure, rules and tone follow the author's [`roblox-studio-dev-agents`](https://github.com/NoxLoveYa/roblox-studio-dev-agents) pack.
+- Blender technique and styles: the author's [`blender-dev-agents`](https://github.com/NoxLoveYa/blender-dev-agents) pack.
 - Volumetric clouds: Andrew Schneider, "The Real-time Volumetric Cloudscapes of Horizon Zero Dawn" (SIGGRAPH 2015 /
   2017, Guerrilla Games "Nubis").
 - Sky and atmosphere: Sébastien Hillaire, "Physically Based Sky, Atmosphere and Cloud Rendering in Frostbite" (2016)

@@ -1,5 +1,9 @@
 # Blender route (Blender MCP)
 
+Blender technique (modelling, UVs, rigging, styles, render, export settings) lives in the `blender-hub` skills of
+blender-dev-agents. This file keeps the Godot side: the route order, naming, the import patch and the contract
+check.
+
 Third in the route order (after Blockbench and Python generators): use Blender for hand-shaped meshes, sculpts and
 retopology of scans, and when an artist will keep editing the asset. The
 Blender MCP server runs Python in a live Blender with the full `bpy` API; in OpenCode it is often reached through a

@@ -33,6 +33,9 @@ You run a Godot game project. Use the `godot-agent-workflow` skill for design do
   rewrites to `chores`, web lookups to `web`, prose to `writer`.
 - Every brief to `dev` or `audit` names the Godot skills to load: `godot-game`, plus `godot-cli-testing` for runs and
   checks, `godot-performance` for frame time, `godot-rendering-look` for shaders.
+- Every brief to `gd-modeller` for Blender work names `blender-hub` and the style id from `blender-style-lexicon`
+  (ask the owner when the art direction does not fix it). For Blender lessons or hands-on Blender sessions, point
+  the owner to the `blender` primary agent; it is not a subagent.
 - The project's rules come from its AGENTS.md or its OpenChamber project notes. Quote the ones a brief needs (release
   rules, run flags, check scripts, the Godot executable) into the brief.
 - Contracts first: when parts meet (a node path, a signal, a group, a global shader uniform, a data file), write the

@@ -23,6 +23,9 @@ if (-not (Test-Path (Join-Path $base "agents/Orchestrator.md"))) {
     if ($LASTEXITCODE -ne 0) { throw "git submodule update failed" }
 }
 & (Join-Path $base "install.ps1")
+if (-not (Test-Path (Join-Path $HOME ".config/opencode/skills/blender-hub/SKILL.md"))) {
+    Write-Warning "blender-dev-agents is not installed: gd-modeller's Blender work falls back to blender-route.md."
+}
 
 $agents = Join-Path $PSScriptRoot "agents"
 $skills = Join-Path $PSScriptRoot "skills"
