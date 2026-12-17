@@ -49,9 +49,8 @@ Report: shots, contact sheets, metrics table with gpu_ms, verdict per must-show 
 ```
 <header>
 Assets: <list with one line each: role in the game, seen from where, size, budget>.
-Route: Blockbench MCP first, then Python generator, then Blender MCP; deviation only with a reason in the plan.
-Blender: load blender-hub; style id: <id from blender-style-lexicon>.
-Art direction: <references, palette, "never" list>. Import: <loop modes, LODs, texture compression>.
+Tool: <only when the owner or the project named one; else gd-modeller picks and says why. Blender builds go to the blender agent>.
+Art direction: <quoted from the project or the owner: references, palette, "never" list>. Import: <loop modes, LODs, texture compression>.
 Contracts: <bone names, animation names, node and group names the code uses>.
 Plan first (workflows/asset-brief.md in godot-asset-pipeline), then build and check.
 Report: per asset: the "did not go as briefed" list, paths, contract output, renders, credits rows.

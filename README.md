@@ -14,7 +14,7 @@ the multi-agent workflow.
 | World assembly: terrain, scatter / MultiMesh vegetation, placing scenes, layout checks | `gd-world` | Opus 5.5, high |
 | Sound: CC0 / PD sourcing with licences, processing, buses, ambience mixers, credits | `gd-audio` | Sonnet 5.5, high |
 | Trailers, showcase clips, in-game cinematics (Movie Maker + ffmpeg) | `gd-video` | Opus 5.5, high |
-| Assets: plans and builds them in Blockbench, Python generators or Blender; import settings; checks | `gd-modeller` | Opus 5.5, high |
+| Assets, Godot side: engine spec, the build hand-off (Blender builds to the `blender` agent), glTF import settings, checks in Godot, credits | `gd-modeller` | Opus 5.5, high |
 | Code (GDScript, shaders, tools, tests, Rust GDExtension), design, review, git, web, writing | opencode-agents: `dev`, `design`, `audit`, `chores`, `web`, `writer` | see that repo |
 
 The Godot pack ships only the specialists; generic roles come from opencode-agents, so the two packs never drift
@@ -65,11 +65,11 @@ effort. On another provider, change the `model:` line in each file (`opencode mo
   editor plugin from the same release), set per project in `opencode.json`. It gives the script check, live runs,
   screenshots and node reads and writes; scene and project-setting edits need the editor plugin connected. Setup and
   use: `skills/godot-cli-testing/references/godot-mcp.md`.
-- **Blockbench MCP**: the first route for voxel and low-poly models. See `godot-asset-pipeline`.
-- **Blender MCP** (any server that runs `bpy` in a live Blender): the route for hand-shaped meshes.
-  Blender technique and styles come from
-  [blender-dev-agents](https://github.com/NoxLoveYa/blender-dev-agents): install it once and `gd-modeller` loads its
-  `blender-hub` skill; pick its `blender` agent to learn Blender or work in it directly.
+- **Blockbench MCP** and **Blender MCP**: optional; no tool is preferred, the brief or the project picks. See
+  `godot-asset-pipeline`.
+- Blender builds go to the `blender` agent of
+  [blender-dev-agents](https://github.com/NoxLoveYa/blender-dev-agents): install it once and `gd-modeller` calls it as
+  a subagent. Pick `blender` yourself to learn Blender or work in it directly.
 
 ## Windowed runs can steal focus
 

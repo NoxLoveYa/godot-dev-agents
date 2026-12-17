@@ -1,7 +1,8 @@
 # Asset plan and build checklist (one agent: gd-modeller)
 
-`gd-modeller` plans and builds each asset itself. The plan is written first (in the asset's notes or the report), so
-the owner or the orchestrator can check the numbers; then the same agent builds. A brief from the orchestrator may
+`gd-modeller` plans each asset and builds it, or hands a Blender build to the `blender` agent with this plan as its
+spec. The plan is written first (in the asset's notes or the report), so the owner or the orchestrator can check the
+numbers. A brief from the orchestrator may
 carry some of these lines already: keep them, fill the rest. One asset (or one clip) at a time.
 
 ## 1. Plan
@@ -9,8 +10,8 @@ carry some of these lines already: keep them, fill the rest. One asset (or one c
 ```
 # Asset: <id> (<one-line idea>)
 
-Route: <Blockbench script | generator script | Blender script via MCP | library asset + edits>, because <why>.
-       Order: Blockbench, then Python generator, then Blender.
+Route: <Blockbench script | generator script | Blender (the blender agent) | library asset + edits>, because <why>.
+       No preferred order: the brief's or the project's tool, else the one that fits.
 Goal: <what it is in the game, where it is seen, from how far>.
 
 Frame
