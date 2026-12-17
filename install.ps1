@@ -8,7 +8,7 @@ Godot skills.
 Installs the opencode-agents pack (submodule) into ~/.config/opencode and removes global copies of this pack.
 
 .EXAMPLE
-./install.ps1 -Project C:\Games\MyGodotGame
+./install.ps1 -Project <path-to-your-godot-project>
 Also installs the gd-* agents and the Godot skills into that project's .opencode folder only.
 #>
 [CmdletBinding()]

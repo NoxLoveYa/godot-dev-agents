@@ -36,7 +36,7 @@ apart. Briefs to `dev` and `audit` name the Godot skills to load.
 ```powershell
 git clone --recurse-submodules https://github.com/NoxLoveYa/godot-dev-agents.git
 ./install.ps1                                    # the opencode-agents pack, for every project
-./install.ps1 -Project C:\Games\MyGodotGame      # and, for that project: the gd-* agents and the Godot skills
+./install.ps1 -Project <path-to-your-godot-project>      # and, for that project: the gd-* agents and the Godot skills
 ```
 
 The first line installs the opencode-agents pack from the `opencode-agents` submodule into `~/.config/opencode/`, and
