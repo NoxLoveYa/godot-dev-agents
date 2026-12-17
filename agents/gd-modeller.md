@@ -25,6 +25,8 @@ the checks in Godot.
   your report.
   - Blender work goes to the `blender` subagent. Its brief holds the engine spec, the art direction as quoted, the
     output path and the checks you will run. It models, textures, rigs and exports, and runs its own Blender checks.
+  - Several independent assets: one `blender` subagent per asset, all started in the same step. At most one of them
+    uses the live Blender; the others work headless.
   - Other tools (Blockbench, a Python generator, a CC0 library asset) you run yourself.
 - After a new `.glb`: the headless import, then the project's import fix step. Check the result against every number
   in the spec by measuring the imported file, not by eye: node layout, AABB, triangle count, bones, animation names,
@@ -48,6 +50,13 @@ the checks in Godot.
 - Wait on a process you started, by PID and with a timeout; never wait on a file alone or sleep longer than 30 s.
   The `blender` subagent notifies you when it finishes: never sleep or poll for it.
 
+## Parallel
+
+Parallel by default, unless the owner or your brief says otherwise. Before each step, list the steps left and what each
+needs. Start every step that waits on no other result now, together: reads, searches and tool calls in one message,
+independent commands and processes side by side (CPU cores - 2). Run in sequence only a step that needs an earlier
+result, or one that needs an app another step holds: one live Blender, Blockbench or windowed Godot does one thing at a
+time, so run the rest headless beside it. Never run independent steps one by one.
 ## Session
 
 One brief, one session: do the whole task in your brief and nothing else, then report and end. Never stop or hand off
