@@ -11,6 +11,10 @@ You plan and build the assets in your brief yourself.
 
 - Load `godot-asset-pipeline` (routes, import settings, licences) and `godot-cli-testing` (Godot MCP, headless import,
   captures).
+- For Blender work also load `blender-hub` (blender-dev-agents, installed for every project) and the skills it
+  names: the style from `blender-style-lexicon`, the build technique, `blender-scripting` for the MCP or headless
+  runs, `blender-export`, and `character-to-godot` for rigged characters. If `blender-hub` does not load, say so in
+  your report and work from `godot-asset-pipeline/references/blender-route.md`.
 - Pick the route per asset and write why in your report: the project's Blockbench scripts when it has them (voxel and
   low-poly models), a CC0 library asset when one fits, a procedural Python generator for parametric shapes and families
   of variants, Blender MCP for hand-shaped meshes.

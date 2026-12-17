@@ -33,7 +33,7 @@ it and checks it. There is no lead and worker split.
 | Import options, `.import` patching, loop modes, LODs, texture compression, naming suffixes | `references/gltf-import.md` |
 | Blockbench MCP models: scripts, cube spec, atlas, group names, import traps | `references/blockbench-route.md` |
 | Writing a generator: SDF / marching cubes / lathe, UVs, baked textures, skeleton, skin, animations, GLB writer | `references/procedural-generators.md` |
-| Building in Blender through its MCP, export settings | `references/blender-route.md` |
+| Building in Blender through its MCP, export settings | `references/blender-route.md`, then the `blender-hub` skill for technique and style |
 | Poly Haven / ambientCG / OpenGameArt / Internet Archive, licences, credits, Git LFS | `references/sourcing-and-licences.md` |
 | Export filters, `ResourceLoader.list_directory`, smoke test | `references/export.md` |
 | Planning and building one asset | `workflows/asset-brief.md` |
