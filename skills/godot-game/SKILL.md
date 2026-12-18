@@ -43,6 +43,7 @@ Everything is in the `godot-cli-testing` skill. Blockbench and Blender have MCPs
 | CharacterBody3D, collision layers, raycasts, terrain collision, Jolt | `references/physics.md` |
 | Godot MCP, headless tests, scripted captures, Movie Maker, metrics, perf A/B, soak, regression, PowerShell | the `godot-cli-testing` skill |
 | Rust GDExtension: build script, locked DLL, heavy queue | `references/gdextension-rust.md` |
+| Art style setup (PSX, PS2, low-poly, toon / anime, pixel art, hand-painted, voxel): renderer, project settings, viewport, materials, import | the `godot-rendering-look` skill, `references/art-styles.md` |
 | Environment, sky, clouds, water, foliage, weather, seasons, matching a reference | the `godot-rendering-look` skill |
 | Frame time, budgets, quality presets, profiling, LOD, CPU throttling | the `godot-performance` skill |
 | glTF import, Blockbench / generator / Blender models, Poly Haven, licences, Git LFS | the `godot-asset-pipeline` skill |

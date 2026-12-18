@@ -1,12 +1,14 @@
 ---
 name: godot-rendering-look
-description: "Realistic look in Godot 4 Forward+: Environment (AgX, SDFGI, SSAO, volumetric fog, glow, exposure), custom sky shaders on a baked physical-atmosphere LUT with amortised volumetric clouds, water (refraction, depth absorption, ripple simulation, Snell window, caustics, underwater post), foliage (wind through global uniforms, backlight, alpha scissor / A2C), vegetation at scale (MultiMesh chunks, LOD, visibility ranges, shadow proxies), weather and seasons through global uniforms, and reference-driven iteration. Use for any shader, lighting or look task."
+description: "Look development in Godot 4: stylised looks per art style (PS1 / PSX, PS2, flat low-poly, cel / toon / anime, pixel-art 3D and 2D, hand-painted, voxel, stylised realistic: renderer, project settings, low-res viewports, Environment, lights, materials, outlines, dither / palette post, import settings, checked on 4.8) and the realistic Forward+ look: Environment (AgX, SDFGI, SSAO, volumetric fog, glow, exposure), custom sky shaders on a baked physical-atmosphere LUT with amortised volumetric clouds, water (refraction, depth absorption, ripple simulation, Snell window, caustics, underwater post), foliage (wind through global uniforms, backlight, alpha scissor / A2C), vegetation at scale (MultiMesh chunks, LOD, visibility ranges, shadow proxies), weather and seasons through global uniforms, and reference-driven iteration. Use for any shader, lighting, art-style or look task."
 ---
 
-# Rendering and look development (Godot 4, Forward+)
+# Rendering and look development (Godot 4)
 
-Measured and verified in the reference project on Godot 4.7.2 (Forward+, d3d12, desktop GPU) unless marked
-**(unverified)**. Performance numbers belong to that machine; re-measure on yours (`godot-performance`).
+The realistic references were measured and verified in the reference project on Godot 4.7.2 (Forward+, d3d12,
+desktop GPU) unless marked **(unverified)**; performance numbers belong to that machine, re-measure on yours
+(`godot-performance`). The art-style references are checked name by name on Godot 4.8 by
+`scripts/check_art_style_settings.gd`. Pick the style first: it decides the renderer and most project settings.
 
 ## Rules
 
@@ -29,6 +31,7 @@ Measured and verified in the reference project on Godot 4.7.2 (Forward+, d3d12, 
 
 | The task | Load |
 |---|---|
+| Set up or match an art style (renderer, project settings, low-res viewport, Environment, materials, outlines, palette / dither post, import settings, mixing styles) | `references/art-styles.md`, then `references/art-styles-retro.md` (PS1, PS2, pixel-art 3D, 2D pixel art) or `references/art-styles-stylised.md` (low-poly, toon / anime, hand-painted, voxel, stylised realistic) |
 | Environment, tonemap, exposure, GI, fog, glow, grade, key light | `references/environment-and-light.md` |
 | Sky shader, atmosphere LUT, volumetric clouds, sun / moon / stars, sky capture | `references/sky-and-clouds.md` |
 | Water surface, refraction, absorption, ripples, caustics, underwater | `references/water.md` |

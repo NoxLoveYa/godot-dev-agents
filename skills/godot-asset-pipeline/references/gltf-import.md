@@ -53,6 +53,10 @@ if "normal" in name:
 Small textures that must stay exact (eyes, UI) stay lossless. Delete stale extracted textures of the previous version
 before re-importing a regenerated `.glb`.
 
+Import settings per art style (Lossless + no mipmaps + `detect_3d/compress_to=0` for PSX / pixel art / voxel tiles,
+BC7 for painted textures, no generated LODs on low-poly, what glTF NEAREST samplers and vertex colours import as):
+`godot-rendering-look/references/art-styles.md`, "Import presets".
+
 ## Naming that the importer understands
 
 - Animation names ending in `-loop` / `_loop` or `-cycle` / `_cycle` import as looping (an alternative to patching).

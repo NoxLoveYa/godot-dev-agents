@@ -26,7 +26,7 @@ apart. Briefs to `dev` and `audit` name the Godot skills to load.
 |---|---|
 | `godot-game` | hub: project layout, scenes / signals / autoloads / resources, GDScript style, architecture patterns, UI and gamepad, saving, audio, Jolt physics, GDExtension in Rust, sharp edges, export checklist, an `AGENTS.md` skeleton for your project |
 | `godot-cli-testing` | the Godot MCP (script check, live runs, node reads and writes), headless `-s` tests, `--fixed-fps` determinism, scripted capture scenes, Movie Maker, metrics against reference images, GPU A/B, parallel runs, PowerShell and encoding traps |
-| `godot-rendering-look` | Forward+ realism: Environment, physical-atmosphere sky with volumetric clouds, water, foliage and vegetation at scale, weather and seasons, the look-dev loop |
+| `godot-rendering-look` | Engine settings per art style (PSX, PS2, low-poly, toon / anime, pixel art, hand-painted, voxel, stylised realistic) checked on 4.8; Forward+ realism: Environment, physical-atmosphere sky with volumetric clouds, water, foliage and vegetation at scale, weather and seasons, the look-dev loop |
 | `godot-performance` | budgets, profiling, measured lessons, quality presets and live scaling, CPU patterns |
 | `godot-asset-pipeline` | the Blockbench MCP route, procedural generators in Python / numpy, the Blender MCP route, glTF import and `.import` patching, CC0 sourcing, licences and credits, Git LFS, exports |
 | `godot-agent-workflow` | design doc, contracts package, parallel waves in worktrees with file ownership, integration, polish, audit; brief templates per role; a worked example |
