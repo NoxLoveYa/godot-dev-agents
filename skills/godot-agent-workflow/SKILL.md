@@ -9,23 +9,6 @@ The `gd-orchestrator` plans, dispatches and checks; agents build. This is the me
 build a day / night cycle, weather, seasons, a living pond, audio and a performance pass in one Godot project without
 overwriting each other. Each rule is here because breaking it cost a pass.
 
-## The roster
-
-| Agent | Owns |
-|---|---|
-| `gd-orchestrator` (primary) | plans, writes briefs, dispatches, checks, merges, commits |
-| `gd-look` | shaders and lighting as art, Environment, water / sky / foliage, captures against a reference |
-| `gd-world` | terrain, scatter, placing scenes |
-| `gd-audio` | sound sourcing, processing, buses |
-| `gd-video` | trailers, cinematics |
-| `gd-modeller` | the Godot side of each asset: engine spec, build hand-off (Blender builds go to `blender`), import, measured checks |
-| `dev` | code: GDScript, shaders that are code, Rust GDExtension, tests |
-| `frontend` | code judged by its look outside the gd-* scopes: menu and HUD styling, UI motion, a website |
-| `design`, `audit`, `chores`, `web`, `writer` | design docs; review of a diff or repo; commits, merges, doc rewrites; research and fetching; prose |
-
-`dev`, `frontend`, `design`, `audit`, `chores`, `web` and `writer` come from the opencode-agents pack; the `gd-*` agents
-are Godot specialists.
-
 ## The flow
 
 ```
@@ -58,18 +41,14 @@ owner's words ─► design doc ─► contracts package (WP-A) ─► parallel 
 
 ## Rules
 
-- **One brief, one session**, never resumed; follow-ups are new sessions with rebuilt briefs carrying what the earlier
-  sessions returned.
 - **Code-writing packages get their own git worktree and branch** (as the opencode-agents Orchestrator does); the
   orchestrator merges them. File ownership and contracts-first still hold: a worktree does not make two packages
   editing `project.godot`, the main scene or the bus layout merge cleanly, so each shared file has one owner per wave.
 - **Agents never commit in a shared checkout.** Every agent reports its own files; the orchestrator (or `chores` on its
   steps) commits each agent's files selectively. Re-read a shared file (the design doc) right before editing it; temp
   files go outside the repo.
-- **Independent runs start together** (headless scripts of one commit, regression tests); a run that builds nothing may
-  use its own folder; where one job per checkout is enforced, each run gets its own detached worktree. Heavy jobs
-  (cargo, exports) go through the machine's heavy queue. Windowed runs (captures, perf, video) can steal the owner's
-  focus: get many shots from one launch and clear the launches with the owner first; timing runs go alone.
+- **Runs** (what starts together, worktrees, windowed focus, the machine's queue): `godot-cli-testing`. The
+  orchestrator clears windowed launches with the owner first; timing runs go alone.
 - **Interfaces are numbers:** where two packages meet (a depth-based colour contract between water and plants, a
   shelf height, a camera position), the design gives exact numbers and says who measures on whose built result.
 - **Acceptance = headless test + pictures vs references + budget.** Each package's acceptance lists its headless
@@ -78,7 +57,6 @@ owner's words ─► design doc ─► contracts package (WP-A) ─► parallel 
   checked.
 - **The owner tests by hand** at the end of each package: a numbered checklist (what to press, where to look, what to
   listen for).
-- **Stop only processes you started**, by PID; start servers on your own port.
 
 ## Routing
 

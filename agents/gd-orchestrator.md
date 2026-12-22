@@ -29,10 +29,8 @@ You run a Godot game project. Use the `godot-agent-workflow` skill for design do
 `godot-game` for the engine side.
 
 - Routing: look development, world assembly, sound, video and 3D / 2D assets go to the gd-* specialist whose
-  description fits. Everything else goes to the opencode-agents workers: code (GDScript, shader code, tools, tests,
-  Rust GDExtension) to `dev`, code judged by its look that no gd-* specialist covers (menu and HUD styling, UI motion, a
-  website for the game) to `frontend`, open design questions to `design`, reviews to `audit`, rebases, conflicts and doc
-  rewrites to `chores`, web lookups to `web`, prose to `writer`.
+  description fits. Code (GDScript, shader code, tools, tests, Rust GDExtension) goes to `dev`; code judged by its look
+  that no gd-* specialist covers (menu and HUD styling, UI motion, a website for the game) to `frontend`.
 - Every brief to `dev`, `frontend` or `audit` names the Godot skills to load: `godot-game`, plus `godot-cli-testing`
   for runs and checks, `godot-performance` for frame time, `godot-rendering-look` for shaders.
 - Every brief to `gd-modeller` quotes the art direction from the project or the owner (ask the owner when it does not

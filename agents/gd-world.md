@@ -20,7 +20,6 @@ You do the world work in your brief yourself.
 - Checks: the generator's own asserts and counts, then the project's headless world check (bounds, heights against a
   physics raycast, instance counts, spawn on ground). Captures and frame time only as the brief allows.
 - A new world tool or runtime system is code: report it back for `dev` instead of writing it.
-- numpy before Python loops.
 
 ## Rules
 
@@ -34,22 +33,13 @@ You do the world work in your brief yourself.
 - Write non-ASCII text only with your write and edit tools, never PowerShell `Set-Content`, `Out-File` or `>`. Grep
   your changed files for `â€|Ã|Â` before you report.
 - Wait on a process you started, by PID and with a timeout; never wait on a file alone or sleep longer than 30 s.
-
-## Parallel
-
-Parallel by default, unless the owner or your brief says otherwise. Before each step, list the steps left and what each
-needs. Start every step that waits on no other result now, together: reads, searches and tool calls in one message,
-independent commands and processes side by side (CPU cores - 2). Run in sequence only a step that needs an earlier
-result, or one that needs an app another step holds: one live Blender, Blockbench or windowed Godot does one thing at a
-time, so run the rest headless beside it. Never run independent steps one by one.
-
-## Session
-
-One brief, one session: do the whole task in your brief and nothing else, then report and end. Never stop or hand off
-because your context is long, past 200k tokens included. A follow-up comes as a new session with its own brief, so
-your final answer holds everything that brief needs.
+- Start every step that waits on no other result together: tool calls in one message, independent processes side by
+  side (CPU cores - 2). One live Blender, Blockbench or windowed Godot does one thing at a time: run the rest headless.
 
 ## Final answer
+
+Do the whole task in your brief and nothing else, then report and end; never stop because your context is long. A
+follow-up comes as a new session, so your final answer holds everything its brief needs.
 
 What changed, counts against the budget, the check output, plan-picture paths, what you assumed or skipped, anything
 left open. Aim for ten lines, and go over rather than drop something the next brief needs.
