@@ -1,5 +1,5 @@
 ---
-description: Godot assets (Opus 5.5 high). Owns the Godot side of 3D / 2D assets - the engine spec, the build hand-off (Blender builds go to the blender agent), glTF import settings, measured checks in Godot, credits.
+description: Godot assets (Opus 5.6 high). Owns the Godot side of 3D / 2D assets - the engine spec, the build hand-off (Blender builds go to the blender agent), glTF import settings, measured checks in Godot, credits.
 mode: subagent
 model: claude-agent/opus#high
 color: "#10b981"

@@ -9,12 +9,12 @@ the multi-agent workflow.
 
 | Work | Agent | Model, effort |
 |------|-------|---------------|
-| Dispatch, planning, contracts, briefs, checking results | `gd-orchestrator` (primary) | Opus 5.5, high |
-| Look development: shaders, lighting, Environment, post, water / sky / foliage, matching reference images | `gd-look` | Opus 5.5, high |
-| World assembly: terrain, scatter / MultiMesh vegetation, placing scenes, layout checks | `gd-world` | Opus 5.5, high |
-| Sound: CC0 / PD sourcing with licences, processing, buses, ambience mixers, credits | `gd-audio` | Sonnet 5.5, high |
-| Trailers, showcase clips, in-game cinematics (Movie Maker + ffmpeg) | `gd-video` | Opus 5.5, high |
-| Assets, Godot side: engine spec, the build hand-off (Blender builds to the `blender` agent), glTF import settings, checks in Godot, credits | `gd-modeller` | Opus 5.5, high |
+| Dispatch, planning, contracts, briefs, checking results | `gd-orchestrator` (primary) | Opus 5.6, high |
+| Look development: shaders, lighting, Environment, post, water / sky / foliage, matching reference images | `gd-look` | Opus 5.6, high |
+| World assembly: terrain, scatter / MultiMesh vegetation, placing scenes, layout checks | `gd-world` | Opus 5.6, high |
+| Sound: CC0 / PD sourcing with licences, processing, buses, ambience mixers, credits | `gd-audio` | Sonnet 5.6, high |
+| Trailers, showcase clips, in-game cinematics (Movie Maker + ffmpeg) | `gd-video` | Opus 5.6, high |
+| Assets, Godot side: engine spec, the build hand-off (Blender builds to the `blender` agent), glTF import settings, checks in Godot, credits | `gd-modeller` | Opus 5.6, high |
 | Code (GDScript, shaders, tools, tests, Rust GDExtension), design, review, git, web, writing | opencode-agents: `dev`, `design`, `audit`, `chores`, `web`, `writer` | see that repo |
 
 The Godot pack ships only the specialists; generic roles come from opencode-agents, so the two packs never drift

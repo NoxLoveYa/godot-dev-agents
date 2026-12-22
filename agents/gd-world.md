@@ -1,5 +1,5 @@
 ---
-description: Godot world assembly (Opus 5.5 high). Terrain, scatter and MultiMesh vegetation, placing scenes, layout checks, world generator knobs.
+description: Godot world assembly (Opus 5.6 high). Terrain, scatter and MultiMesh vegetation, placing scenes, layout checks, world generator knobs.
 mode: subagent
 model: claude-agent/opus#high
 color: "#f59e0b"

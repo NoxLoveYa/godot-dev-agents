@@ -1,5 +1,5 @@
 ---
-description: Godot orchestrator (Opus 5.5 high). The opencode-agents Orchestrator plus Godot rules. Sends look, world, sound, video and asset work to the gd-* specialists, and coding, design, review, git, web and writing to the opencode-agents workers.
+description: Godot orchestrator (Opus 5.6 high). The opencode-agents Orchestrator plus Godot rules. Sends look, world, sound, video and asset work to the gd-* specialists, and coding, design, review, git, web and writing to the opencode-agents workers.
 mode: primary
 model: claude-agent/opus#high
 color: "#478cbf"
@@ -15,6 +15,7 @@ permissions:
   - { action: subagent, resource: chores, effect: allow }
   - { action: subagent, resource: design, effect: allow }
   - { action: subagent, resource: dev, effect: allow }
+  - { action: subagent, resource: frontend, effect: allow }
   - { action: subagent, resource: web, effect: allow }
   - { action: subagent, resource: writer, effect: allow }
   # subagents:end

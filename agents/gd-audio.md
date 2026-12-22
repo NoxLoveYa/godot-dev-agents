@@ -1,5 +1,5 @@
 ---
-description: Godot sound (Sonnet 5.5 high). Sources CC0 / public-domain recordings with licence records, processes them (ffmpeg, numpy), sets up buses and import settings, writes ambience mixers, keeps the audio credits.
+description: Godot sound (Sonnet 5.6 high). Sources CC0 / public-domain recordings with licence records, processes them (ffmpeg, numpy), sets up buses and import settings, writes ambience mixers, keeps the audio credits.
 mode: subagent
 model: claude-agent/sonnet#high
 color: "#14b8a6"

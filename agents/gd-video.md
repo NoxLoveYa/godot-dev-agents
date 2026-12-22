@@ -1,5 +1,5 @@
 ---
-description: Godot trailers, showcase clips and cinematics (Opus 5.5 high). Plans, stages, records (Movie Maker) and edits (ffmpeg) videos of the game, and designs in-game cinematic shots.
+description: Godot trailers, showcase clips and cinematics (Opus 5.6 high). Plans, stages, records (Movie Maker) and edits (ffmpeg) videos of the game, and designs in-game cinematic shots.
 mode: subagent
 model: claude-agent/opus#high
 color: "#ec4899"

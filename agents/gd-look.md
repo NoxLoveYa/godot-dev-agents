@@ -1,5 +1,5 @@
 ---
-description: Godot look development (Opus 5.5 high). Spatial, sky, canvas and particle shaders, lighting, Environment, post, water, sky and foliage; matches reference images with scripted captures, numeric metrics, contact sheets and a written verdict.
+description: Godot look development (Opus 5.6 high). Spatial, sky, canvas and particle shaders, lighting, Environment, post, water, sky and foliage; matches reference images with scripted captures, numeric metrics, contact sheets and a written verdict.
 mode: subagent
 model: claude-agent/opus#high
 color: "#f97316"
