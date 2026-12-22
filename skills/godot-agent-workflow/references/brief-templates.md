@@ -1,14 +1,13 @@
 # Brief templates per agent
 
-Every brief is self-contained (the agent has never seen the thread) and ends with the rules the project's agent files
-set for waiting on long commands and for **one brief, one session**, pasted verbatim. The agent never commits in a
-shared checkout; code-writing briefs run in their own worktree and branch.
+Every brief is self-contained (the agent has never seen the thread). The agents already carry the rules for waiting on
+long commands and for **one brief, one session**: do not paste them. The agent never commits in a shared checkout; code-writing briefs run in their own worktree and branch.
 
 ## Common header
 
 ```
 Goal: <one or two sentences>.
-Project: <project> (Godot <version>, <renderer>). Read first: AGENTS.md, <design doc §§>, <tools/<area>/README.md>.
+Project: <project> (Godot <version>, <renderer>). Read first: AGENTS.md (or the project notes, quoted here), <design doc §§>, <tools/<area>/README.md>.
 Godot: <godot-exe> (env GODOT_EXE); Godot MCP: <yes | no>. Headless unless this brief allows windowed runs.
 Workspace: <own worktree <dir> on branch <name> | the shared checkout>.
 Owns: <files you may create or edit>. Reads only: <files>. Never edits: <shared files>.
@@ -30,7 +29,17 @@ Minimal check only: script_check (or --import) clean, <tests> once. No windowed 
 - A bug: the owner's report verbatim, the reproduction idea, "at most 5 attempts, running log".
 - A performance task the owner asked for: their words quoted, the views, the preset, the method (interleaved A/B,
   variants that remove things), the budget.
-- Rust: the crate, the build script, "heavy queue for cargo; never restart the owner's editor".
+- Rust: the crate, the build script, "the machine's queue for cargo (its command); never restart the owner's editor".
+
+## frontend (menu and HUD styling, UI motion, a website)
+
+```
+<header>
+Look: <references, the owner's words, palette, "never" list>. Finished and polished, not a first draft.
+Screens and states: <list: normal, hover, focus, disabled, empty, long text, each interface scale>.
+Input: <mouse, keyboard, gamepad focus order>. Logic it calls and must not change: <signals, methods>.
+Windowed runs allowed: <no | yes, about <n> launches (owner cleared: "<their words>")>.
+```
 
 ## gd-look
 

@@ -18,12 +18,13 @@ overwriting each other. Each rule is here because breaking it cost a pass.
 | `gd-world` | terrain, scatter, placing scenes |
 | `gd-audio` | sound sourcing, processing, buses |
 | `gd-video` | trailers, cinematics |
-| `gd-modeller` | plans and builds each asset (Blockbench MCP, then Python generators, then Blender MCP) |
-| `dev` | all code: GDScript, shaders that are code, Rust GDExtension, tests |
+| `gd-modeller` | the Godot side of each asset: engine spec, build hand-off (Blender builds go to `blender`), import, measured checks |
+| `dev` | code: GDScript, shaders that are code, Rust GDExtension, tests |
+| `frontend` | code judged by its look outside the gd-* scopes: menu and HUD styling, UI motion, a website |
 | `design`, `audit`, `chores`, `web`, `writer` | design docs; review of a diff or repo; commits, merges, doc rewrites; research and fetching; prose |
 
-`dev`, `design`, `audit`, `chores`, `web` and `writer` come from the opencode-agents pack; the `gd-*` agents are Godot
-specialists.
+`dev`, `frontend`, `design`, `audit`, `chores`, `web` and `writer` come from the opencode-agents pack; the `gd-*` agents
+are Godot specialists.
 
 ## The flow
 
@@ -51,7 +52,7 @@ owner's words ─► design doc ─► contracts package (WP-A) ─► parallel 
 4. **Integration package** (after the wave): merges credits and notes, edits the shared files (settings keys, presets,
    option rows, bus layout, removing fallbacks), runs the full acceptance set, the performance matrix and a soak.
 5. **Polish rounds**: one look or feel issue per brief (`gd-look`), before / after pairs, the owner judges pictures.
-6. **Audit** (`audit`, one pass) of the wave's diff or the repo; must-fix findings go to new `dev` briefs.
+6. **Audit** (`audit`, one pass) of the wave's diff or the repo; all findings go to one new `dev` brief.
 7. **Docs write-back** (`chores`) runs with each build: the design doc gets a "Built" block per package (date, what
    differs and why, measured numbers); at the end of a round, fold results into live docs and lessons into skills.
 

@@ -34,8 +34,8 @@ Commands, flags and the script shape: `references/cli-reference.md`.
    each run gets its own detached worktree (`git worktree add --detach <dir> <commit>`), removed after. The exception
    is a run that truly shares a file it writes (the same `user://` file, the same import cache): give it its own path
    or run it alone. Perf measurements run alone (`references/perf-ab.md`).
-4. **Heavy jobs** (cargo builds, release exports) go through the machine's queue when it has one (OpenChamber
-   `heavy.cjs wait`, then `claim`, kept in the foreground).
+4. **Heavy jobs** (cargo builds, release exports) go through the machine's queue when the project or the brief
+   names one, kept in the foreground. Do not search the disk for a queue nobody named.
 5. **Tests never write `res://` content or the player's `user://` files.** Temp paths, `persist = false`, throw-away
    instances, outputs in `tools/<area>/out/` (gitignored). A test once overwrote and deleted a real scene.
 6. **Determinism:** `--fixed-fps 60` for anything that simulates time; seed every RNG before deferred spawns; wait in

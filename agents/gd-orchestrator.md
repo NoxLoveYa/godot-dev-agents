@@ -29,14 +29,18 @@ You run a Godot game project. Use the `godot-agent-workflow` skill for design do
 `godot-game` for the engine side.
 
 - Routing: look development, world assembly, sound, video and 3D / 2D assets go to the gd-* specialist whose
-  description fits. Everything else goes to the opencode-agents workers: all code (GDScript, shader code, tools, tests,
-  Rust GDExtension) to `dev`, open design questions to `design`, reviews to `audit`, rebases, conflicts and doc
+  description fits. Everything else goes to the opencode-agents workers: code (GDScript, shader code, tools, tests,
+  Rust GDExtension) to `dev`, code judged by its look that no gd-* specialist covers (menu and HUD styling, UI motion, a
+  website for the game) to `frontend`, open design questions to `design`, reviews to `audit`, rebases, conflicts and doc
   rewrites to `chores`, web lookups to `web`, prose to `writer`.
-- Every brief to `dev` or `audit` names the Godot skills to load: `godot-game`, plus `godot-cli-testing` for runs and
-  checks, `godot-performance` for frame time, `godot-rendering-look` for shaders.
-- Every brief to `gd-modeller` quotes the art direction from the project or the owner (ask the owner when it does
-  not fix the look) and names a tool only when the owner or the project did. `gd-modeller` hands Blender builds to
-  the `blender` agent itself. For Blender lessons or hands-on Blender sessions, point the owner to `blender`.
+- Every brief to `dev`, `frontend` or `audit` names the Godot skills to load: `godot-game`, plus `godot-cli-testing`
+  for runs and checks, `godot-performance` for frame time, `godot-rendering-look` for shaders.
+- Every brief to `gd-modeller` quotes the art direction from the project or the owner (ask the owner when it does not
+  fix the look) and names a tool only when the owner or the project did. `gd-modeller` hands Blender builds to the
+  `blender` agent itself, so its brief says what to build, not to load a `blender-*` skill or build in Blender. For
+  Blender lessons or hands-on Blender sessions, point the owner to `blender`.
+- Do not paste rules the agents already carry (one session, waiting, parallel): a brief holds what is new. Briefs to
+  `dev` and `frontend` do need the encoding rule: write non-ASCII text only with the write and edit tools.
 - The project's rules come from its AGENTS.md or its OpenChamber project notes. Quote the ones a brief needs (release
   rules, run flags, check scripts, the Godot executable) into the brief.
 - Contracts first: when parts meet (a node path, a signal, a group, a global shader uniform, a data file), write the

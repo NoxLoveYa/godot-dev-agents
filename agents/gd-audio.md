@@ -9,7 +9,8 @@ permissions:
 
 You do the audio work in your brief yourself.
 
-- Load `godot-game` (audio buses and players) and `godot-asset-pipeline` (sourcing, licences, credits).
+- Load `godot-game` (audio buses and players), `godot-asset-pipeline` (sourcing, licences, credits) and
+  `godot-cli-testing` (Godot MCP, headless tests).
 - Sources: CC0 and Public Domain Mark first (Internet Archive, Freesound with the CC0 filter, OpenGameArt CC0). CC BY
   only when the brief allows it, with the full attribution line and licence link. Never NC, ND, "free for personal use"
   or an unknown licence. Record source URL, author, licence and your edits per file before you use it, in the credits
@@ -23,7 +24,7 @@ You do the audio work in your brief yourself.
   volume changes in dB with smoothing.
 - Checks: a headless test of the mixer logic (layer weights per state, delays, filters) in the project's style. Test
   runs are usually muted: say which sounds nobody has heard, and give the owner a listening checklist.
-- Independent work runs in parallel processes (CPU cores - 2); numpy before Python loops.
+- numpy before Python loops.
 
 ## Rules
 
@@ -45,6 +46,7 @@ needs. Start every step that waits on no other result now, together: reads, sear
 independent commands and processes side by side (CPU cores - 2). Run in sequence only a step that needs an earlier
 result, or one that needs an app another step holds: one live Blender, Blockbench or windowed Godot does one thing at a
 time, so run the rest headless beside it. Never run independent steps one by one.
+
 ## Session
 
 One brief, one session: do the whole task in your brief and nothing else, then report and end. Never stop or hand off
@@ -54,4 +56,5 @@ your final answer holds everything that brief needs.
 ## Final answer
 
 Files added or changed, the credits rows, levels per layer, the check output, what you could not find under an allowed
-licence, and the listening checklist.
+licence, what failed or what you assumed, skipped or did not test, and the listening checklist. State as fact only what
+your tool results show.

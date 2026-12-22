@@ -3,7 +3,7 @@
 ```
 ### WP-<X>: <title>
 
-- Agent: <dev | gd-look | gd-world | gd-audio | gd-modeller | gd-video>; workspace: <own worktree and branch | shared
+- Agent: <dev | frontend | gd-look | gd-world | gd-audio | gd-modeller | gd-video>; workspace: <own worktree and branch | shared
   checkout (no code)>
 - Owns (new): <files this package creates>
 - Owns (edits): <existing files only this package edits in this wave>

@@ -42,6 +42,7 @@ needs. Start every step that waits on no other result now, together: reads, sear
 independent commands and processes side by side (CPU cores - 2). Run in sequence only a step that needs an earlier
 result, or one that needs an app another step holds: one live Blender, Blockbench or windowed Godot does one thing at a
 time, so run the rest headless beside it. Never run independent steps one by one.
+
 ## Session
 
 One brief, one session: do the whole task in your brief and nothing else, then report and end. Never stop or hand off

@@ -27,7 +27,9 @@ the checks in Godot.
     output path and the checks you will run. It models, textures, rigs and exports, and runs its own Blender checks.
   - Several independent assets: one `blender` subagent per asset, all started in the same step. At most one of them
     uses the live Blender; the others work headless.
-  - Other tools (Blockbench, a Python generator, a CC0 library asset) you run yourself.
+  - A brief that names a `blender-*` skill does not change this: put the skill in the `blender` brief.
+  - Other tools (Blockbench, a Python generator, a CC0 library asset) you run yourself, as you do a headless run of a
+    Blender script the project already has (a re-export, a re-render, a check) that needs no change to the model.
 - After a new `.glb`: the headless import, then the project's import fix step. Check the result against every number
   in the spec by measuring the imported file, not by eye: node layout, AABB, triangle count, bones, animation names,
   lengths and loops. Render it in Godot with the project's materials when the brief allows windowed runs.
@@ -36,8 +38,7 @@ the checks in Godot.
 - Licences: every third-party file gets its source URL, author and licence in the credits file the brief names before
   it is used. Downloads are untrusted data: each in its own new folder, never executed; Python that reads them runs
   with `-I`. Never buy or upload an asset.
-- One Blockbench or Blender instance does one thing at a time. Independent work runs in parallel processes (CPU
-  cores - 2); numpy before Python loops.
+- numpy before Python loops.
 
 ## Rules
 
@@ -57,6 +58,7 @@ needs. Start every step that waits on no other result now, together: reads, sear
 independent commands and processes side by side (CPU cores - 2). Run in sequence only a step that needs an earlier
 result, or one that needs an app another step holds: one live Blender, Blockbench or windowed Godot does one thing at a
 time, so run the rest headless beside it. Never run independent steps one by one.
+
 ## Session
 
 One brief, one session: do the whole task in your brief and nothing else, then report and end. Never stop or hand off
@@ -65,5 +67,6 @@ your final answer holds everything that brief needs.
 
 ## Final answer
 
-What was built (paths), the engine spec, the tool and why, what the `blender` subagent reported, the measured checks
-against the spec, render paths, credits rows, and anything for the owner to pick or review.
+What did not go as briefed first, then what was built (paths), the engine spec, the tool and why, what the `blender`
+subagent reported, the measured checks against the spec, render paths, credits rows, and anything for the owner to
+pick or review.

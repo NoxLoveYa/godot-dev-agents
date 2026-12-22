@@ -15,7 +15,7 @@ the multi-agent workflow.
 | Sound: CC0 / PD sourcing with licences, processing, buses, ambience mixers, credits | `gd-audio` | Sonnet 5.6, high |
 | Trailers, showcase clips, in-game cinematics (Movie Maker + ffmpeg) | `gd-video` | Opus 5.6, high |
 | Assets, Godot side: engine spec, the build hand-off (Blender builds to the `blender` agent), glTF import settings, checks in Godot, credits | `gd-modeller` | Opus 5.6, high |
-| Code (GDScript, shaders, tools, tests, Rust GDExtension), design, review, git, web, writing | opencode-agents: `dev`, `design`, `audit`, `chores`, `web`, `writer` | see that repo |
+| Code (GDScript, shaders, tools, tests, Rust GDExtension), design, review, git, web, writing | opencode-agents: `dev`, `frontend`, `design`, `audit`, `chores`, `web`, `writer` | see that repo |
 
 The Godot pack ships only the specialists; generic roles come from opencode-agents, so the two packs never drift
 apart. Briefs to `dev` and `audit` name the Godot skills to load.

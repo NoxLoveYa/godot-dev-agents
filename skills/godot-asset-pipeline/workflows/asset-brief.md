@@ -3,7 +3,8 @@
 `gd-modeller` plans each asset and builds it, or hands a Blender build to the `blender` agent with this plan as its
 spec. The plan is written first (in the asset's notes or the report), so the owner or the orchestrator can check the
 numbers. A brief from the orchestrator may
-carry some of these lines already: keep them, fill the rest. One asset (or one clip) at a time.
+carry some of these lines already: keep them, fill the rest. One plan per asset (or clip); independent assets are
+built in parallel, one per live app and the rest headless.
 
 ## 1. Plan
 
