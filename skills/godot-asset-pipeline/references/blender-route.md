@@ -1,18 +1,17 @@
-# Blender route (Blender MCP)
+# Blender route (headless)
 
 Blender builds go to the `blender` agent of blender-dev-agents (technique, styles and export settings live in its
 `blender-hub` skills); `gd-modeller` briefs it as a subagent. This file keeps the Godot side: naming, the import patch
 and the contract check, and the practice below for when no `blender` agent is installed.
 
-Blender fits hand-shaped meshes, sculpts and retopology of scans, and assets an artist will keep editing. The
-Blender MCP server runs Python in a live Blender with the full `bpy` API; in OpenCode it is often reached through a
-code-mode `execute` tool (`tools.blender.*`). List the tools first.
+Blender fits hand-shaped meshes, sculpts and retopology of scans, and assets an artist will keep editing.
+Always run it headless, with no window: `blender -b --factory-startup --python-exit-code 1 -P script.py -- <args>`.
 
 ## Practice
 
-- One script per asset (`tools/models/<id>.py`) that builds the asset from scratch on a shared kit of helpers; the MCP
-  call runs that script, so a rebuild is one call and the asset is reviewable as code. Never edit the kit or another
-  asset's script in a parallel wave. Blender is one live app: one agent drives it at a time.
+- One script per asset (`tools/models/<id>.py`) that builds the asset from scratch on a shared kit of helpers, so a
+  rebuild is one command and the asset is reviewable as code. Never edit the kit or another asset's script in a
+  parallel wave. Independent assets build side by side, each in its own Blender process; one GPU render at a time.
 - Look up shader nodes by type, never by name (names are localised):
   `next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")`. Read enum identifiers from `bl_rna` instead of
   hard-coding them.

@@ -21,9 +21,9 @@ the checks in Godot.
 - Use the tool the brief or the project names, else the one that fits the asset; no tool is preferred. Say why in your
   report.
 - Blender work goes to the `blender` subagent: the plan, the art direction as quoted, the output path, the checks you will
-  run, and any `blender-*` skill your brief names. Independent assets get one `blender` subagent each, started together, at
-  most one of them in the live Blender. Blockbench, a Python generator, a library asset, or a headless re-run of an
-  existing Blender script that does not change the model you do yourself.
+  run, and any `blender-*` skill your brief names. Independent assets get one `blender` subagent each, started together;
+  they all build headless. Blockbench, a Python generator, a library asset, or a re-run of an existing Blender script that
+  does not change the model you do yourself.
 - After a new `.glb`: the headless import, the project's import fix step, then measure the imported file against every
   number in the plan. Render it in Godot with the project's materials when the brief allows windowed runs.
 - A gap goes back to the builder once, with the measured numbers. A shape the tool cannot make without breaking another
@@ -41,8 +41,8 @@ the checks in Godot.
 - Stop only processes you started, by PID. Wait on a PID with a timeout, never on a file alone, and never sleep over 30 s.
 - Write non-ASCII text only with your write and edit tools, never PowerShell `Set-Content`, `Out-File` or `>`; grep your
   changed files for `â€|Ã|Â` before you report.
-- Start independent steps together (CPU cores - 2). One live Blender, Blockbench or windowed Godot does one thing at a
-  time: run the rest headless beside it.
+- Start independent steps together (CPU cores - 2). Blender always runs headless, with no window; one GPU render at a
+  time. One live Blockbench or windowed Godot does one thing at a time: run the rest headless beside it.
 
 ## Final answer
 

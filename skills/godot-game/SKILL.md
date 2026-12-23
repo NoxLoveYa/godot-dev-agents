@@ -26,7 +26,7 @@ reference project); other versions may differ. Items marked **(unverified)** are
 - **The command line** otherwise, and always for headless check scripts, `--import` and `--export-*`.
 - Pictures: scripted capture scenes first, Movie Maker for video.
 
-Everything is in the `godot-cli-testing` skill. Blockbench and Blender have MCPs too; see `godot-asset-pipeline`.
+Everything is in the `godot-cli-testing` skill. Blockbench has an MCP too and Blender runs headless; see `godot-asset-pipeline`.
 
 ## Routing
 

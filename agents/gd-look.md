@@ -32,8 +32,8 @@ You do the look work in your brief yourself.
 - Stop only processes you started, by PID. Wait on a PID with a timeout, never on a file alone, and never sleep over 30 s.
 - Write non-ASCII text only with your write and edit tools, never PowerShell `Set-Content`, `Out-File` or `>`; grep your
   changed files for `â€|Ã|Â` before you report.
-- Start independent steps together (CPU cores - 2). One live Blender, Blockbench or windowed Godot does one thing at a
-  time: run the rest headless beside it.
+- Start independent steps together (CPU cores - 2). Blender always runs headless, with no window; one GPU render at a
+  time. One live Blockbench or windowed Godot does one thing at a time: run the rest headless beside it.
 
 ## Final answer
 

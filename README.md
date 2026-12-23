@@ -28,7 +28,7 @@ apart. Briefs to `dev` and `audit` name the Godot skills to load.
 | `godot-cli-testing` | the Godot MCP (script check, live runs, node reads and writes), headless `-s` tests, `--fixed-fps` determinism, scripted capture scenes, Movie Maker, metrics against reference images, GPU A/B, parallel runs, PowerShell and encoding traps |
 | `godot-rendering-look` | Engine settings per art style (PSX, PS2, low-poly, toon / anime, pixel art, hand-painted, voxel, stylised realistic) checked on 4.8; Forward+ realism: Environment, physical-atmosphere sky with volumetric clouds, water, foliage and vegetation at scale, weather and seasons, the look-dev loop |
 | `godot-performance` | budgets, profiling, measured lessons, quality presets and live scaling, CPU patterns |
-| `godot-asset-pipeline` | the Blockbench MCP route, procedural generators in Python / numpy, the Blender MCP route, glTF import and `.import` patching, CC0 sourcing, licences and credits, Git LFS, exports |
+| `godot-asset-pipeline` | the Blockbench MCP route, procedural generators in Python / numpy, the headless Blender route, glTF import and `.import` patching, CC0 sourcing, licences and credits, Git LFS, exports |
 | `godot-agent-workflow` | design doc, contracts package, parallel waves in worktrees with file ownership, integration, polish, audit; brief templates per role; a worked example |
 
 ## Install
@@ -65,7 +65,7 @@ effort. On another provider, change the `model:` line in each file (`opencode mo
   editor plugin from the same release), set per project in `opencode.json`. It gives the script check, live runs,
   screenshots and node reads and writes; scene and project-setting edits need the editor plugin connected. Setup and
   use: `skills/godot-cli-testing/references/godot-mcp.md`.
-- **Blockbench MCP** and **Blender MCP**: optional; no tool is preferred, the brief or the project picks. See
+- **Blockbench MCP** and **Blender** (run headless, no MCP): optional; no tool is preferred, the brief or the project picks. See
   `godot-asset-pipeline`.
 - Blender builds go to the `blender` agent of
   [blender-dev-agents](https://github.com/NoxLoveYa/blender-dev-agents): install it once and `gd-modeller` calls it as
