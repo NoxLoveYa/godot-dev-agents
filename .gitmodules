@@ -1,3 +1,4 @@
 [submodule "opencode-agents"]
 	path = opencode-agents
 	url = https://github.com/NoxLoveYa/opencode-agents.git
+	branch = codex-sub
